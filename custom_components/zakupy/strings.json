@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zakupy",
-        "description": "Adds a shared shopping list. Then open https://<your-ha>/zakupy/ on your phone and add it to the home screen."
+        "description": "Adds a shared shopping list. Then open https://[your HA address]/zakupy/ on your phone and add it to the home screen."
       }
     },
     "abort": {

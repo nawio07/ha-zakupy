@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zakupy",
-        "description": "Dodaje wspólną listę zakupów. Po zapisaniu otwórz https://<twój-ha>/zakupy/ na telefonie i dodaj do ekranu głównego."
+        "description": "Dodaje wspólną listę zakupów. Po zapisaniu otwórz https://[adres Twojego HA]/zakupy/ na telefonie i dodaj do ekranu głównego."
       }
     },
     "abort": {
