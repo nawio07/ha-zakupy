@@ -63,9 +63,16 @@ input, select { font: inherit; color: var(--text); }
 .group h3 { margin: 0 4px 6px; font-size: .8rem; font-weight: 600; text-transform: uppercase;
   letter-spacing: .04em; color: var(--muted); }
 .items { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
-.item { display: flex; align-items: center; gap: 12px; padding: 0 6px 0 14px; min-height: 52px;
-  border-top: 1px solid var(--line); user-select: none; -webkit-user-select: none; }
+.item { position: relative; border-top: 1px solid var(--line); user-select: none; -webkit-user-select: none;
+  overflow: hidden; }
 .item:first-child { border-top: 0; }
+.item .row { position: relative; display: flex; align-items: center; gap: 12px; padding: 0 6px 0 14px;
+  min-height: 52px; background: var(--card); touch-action: pan-y; transition: transform .18s ease; }
+.item.swiping .row { transition: none; }
+.swipe-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 18px; color: #fff; background: var(--danger); font-weight: 600; font-size: .92rem; opacity: .8; }
+.item.armed .swipe-bg { opacity: 1; }
+.item.removing { transition: opacity .18s; opacity: .6; }
 .item .tap { flex: 1; display: flex; align-items: center; gap: 12px; padding: 12px 0; min-width: 0; text-align: left; }
 .check { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line);
   display: grid; place-items: center; font-size: 14px; color: #fff; }

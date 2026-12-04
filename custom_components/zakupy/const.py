@@ -1,6 +1,6 @@
 """Stałe integracji Zakupy."""
 DOMAIN = "zakupy"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 APP_URL = "/zakupy"
 STORAGE_KEY = "zakupy.data"

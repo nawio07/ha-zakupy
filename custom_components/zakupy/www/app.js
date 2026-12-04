@@ -258,6 +258,13 @@ function toggle(id) {
   if (!it || it.pending) return;
   enqueue({ type: "zakupy/item/update", item_id: id, done: !it.done });
 }
+function deleteItem(id) {
+  const it = viewItems().find((i) => i.id === id);
+  if (!it || it.pending) return;
+  enqueue({ type: "zakupy/item/delete", item_ids: [id] });
+  toast(`Usunięto: ${it.name}`, "Cofnij", () =>
+    enqueue({ type: "zakupy/item/add", text: (it.qty ? it.qty + " " : "") + it.name, shop: it.shop || null }));
+}
 function setFilter(f) { S.filter = f; lsSet(LS.filter, f); render(); }
 
 // ------------------------------------------------------------- render
@@ -266,10 +273,10 @@ function catMap() { const m = {}; S.categories.forEach((c, i) => (m[c.id] = { ..
 function itemHtml(i) {
   const cls = ["item", i.done && "done", i.pending && "pending"].filter(Boolean).join(" ");
   const shop = !S.filter && i.shop ? `<span class="shop">${esc(i.shop)}</span>` : "";
-  return `<div class="${cls}" data-id="${esc(i.id)}">
+  return `<div class="${cls}" data-id="${esc(i.id)}">${i.pending ? "" : `<div class="swipe-bg">Usuń 🗑</div>`}<div class="row">
     <button class="tap" data-act="toggle"><span class="check">${i.done ? "✓" : ""}</span>
     <span class="txt">${i.qty ? `<span class="qty">${esc(i.qty)}</span>` : ""}${esc(i.name)}</span>${shop}</button>
-    ${i.pending ? "" : `<button class="more" data-act="edit" aria-label="Edytuj">⋯</button>`}</div>`;
+    ${i.pending ? "" : `<button class="more" data-act="edit" aria-label="Edytuj">⋯</button>`}</div></div>`;
 }
 function render() {
   const items = viewItems();
@@ -503,6 +510,7 @@ function bind() {
     if (b) setFilter(b.dataset.shop);
   });
   $("#list").addEventListener("click", (e) => {
+    if (Date.now() - lastSwipe < 400) { e.preventDefault(); e.stopPropagation(); return; }
     const b = e.target.closest("[data-act]");
     if (!b) return;
     const id = b.closest("[data-id]")?.dataset.id;
@@ -518,9 +526,7 @@ function bind() {
   $("#editDelete").addEventListener("click", () => {
     const it = viewItems().find((i) => i.id === editingId);
     $("#editDlg").close("delete");
-    if (!it) return;
-    enqueue({ type: "zakupy/item/delete", item_ids: [editingId] });
-    toast(`Usunięto: ${it.name}`, "Cofnij", () => addText((it.qty ? it.qty + " " : "") + it.name));
+    if (it) deleteItem(it.id);
   });
 
   $("#btnSettings").addEventListener("click", openSettings);
@@ -557,6 +563,50 @@ function bind() {
   window.addEventListener("online", () => conn.check());
 }
 
+// --------------------------------------------- przesunięcie w lewo = usuń
+let lastSwipe = 0;
+function bindSwipe() {
+  const list = $("#list");
+  let sw = null; // { row, item, x, y, dx, horiz, id }
+  list.addEventListener("pointerdown", (e) => {
+    const row = e.target.closest(".row");
+    const item = row && row.parentElement;
+    if (!row || !item.dataset.id || item.classList.contains("pending") || (e.pointerType === "mouse" && e.button !== 0)) return;
+    sw = { row, item, x: e.clientX, y: e.clientY, dx: 0, horiz: null, id: item.dataset.id, pid: e.pointerId };
+  });
+  list.addEventListener("pointermove", (e) => {
+    if (!sw || e.pointerId !== sw.pid) return;
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (sw.horiz === null) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      sw.horiz = Math.abs(dx) > Math.abs(dy) && dx < 0;
+      if (!sw.horiz) { sw = null; return; }
+      try { sw.row.setPointerCapture(e.pointerId); } catch { /* */ }
+      sw.item.classList.add("swiping");
+    }
+    sw.dx = Math.min(0, dx);
+    sw.row.style.transform = `translateX(${sw.dx}px)`;
+    sw.item.classList.toggle("armed", -sw.dx > sw.item.offsetWidth * 0.35);
+  });
+  const end = (e) => {
+    if (!sw || e.pointerId !== sw.pid) return;
+    const s = sw; sw = null;
+    if (!s.horiz) return;
+    lastSwipe = Date.now();
+    s.item.classList.remove("swiping");
+    if (-s.dx > s.item.offsetWidth * 0.35 && e.type === "pointerup") {
+      s.row.style.transform = `translateX(-110%)`;
+      s.item.classList.add("removing");
+      setTimeout(() => deleteItem(s.id), 180);
+    } else {
+      s.row.style.transform = "";
+      s.item.classList.remove("armed");
+    }
+  };
+  list.addEventListener("pointerup", end);
+  list.addEventListener("pointercancel", end);
+}
+
 function showLogin() { $("#app").hidden = true; $("#login").hidden = false; }
 function showApp() { $("#login").hidden = true; $("#app").hidden = false; }
 
@@ -581,6 +631,7 @@ function installHint() {
 // ------------------------------------------------------------------ start
 async function main() {
   bind();
+  bindSwipe();
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => {});
   }
