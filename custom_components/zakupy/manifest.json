@@ -1,0 +1,20 @@
+{
+  "domain": "zakupy",
+  "name": "Zakupy",
+  "codeowners": [
+    "@nawio07"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http",
+    "websocket_api",
+    "todo"
+  ],
+  "documentation": "https://github.com/nawio07/ha-zakupy",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/nawio07/ha-zakupy/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

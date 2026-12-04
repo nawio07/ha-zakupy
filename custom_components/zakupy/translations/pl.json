@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zakupy",
+        "description": "Dodaje wspólną listę zakupów. Po zapisaniu otwórz https://<twój-ha>/zakupy/ na telefonie i dodaj do ekranu głównego."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Integracja jest już skonfigurowana."
+    }
+  },
+  "services": {
+    "add_item": {
+      "name": "Dodaj produkt",
+      "description": "Dodaje produkt do listy zakupów.",
+      "fields": {
+        "text": {
+          "name": "Produkt",
+          "description": "Np. „6x mleko”, „500g szynka”."
+        },
+        "shop": {
+          "name": "Sklep",
+          "description": "Opcjonalny sklep (z listy sklepów w aplikacji)."
+        }
+      }
+    },
+    "get_items": {
+      "name": "Pobierz listę",
+      "description": "Zwraca niekupione produkty, opcjonalnie dla sklepu lub strefy.",
+      "fields": {
+        "shop": {
+          "name": "Sklep",
+          "description": "Nazwa sklepu."
+        },
+        "zone": {
+          "name": "Strefa",
+          "description": "Nazwa lub entity_id strefy (np. stan encji person)."
+        }
+      }
+    }
+  }
+}

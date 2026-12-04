@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zakupy",
+        "description": "Adds a shared shopping list. Then open https://<your-ha>/zakupy/ on your phone and add it to the home screen."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "services": {
+    "add_item": {
+      "name": "Add item",
+      "description": "Adds an item to the shopping list.",
+      "fields": {
+        "text": {
+          "name": "Item",
+          "description": "E.g. \"6x milk\"."
+        },
+        "shop": {
+          "name": "Shop",
+          "description": "Optional shop."
+        }
+      }
+    },
+    "get_items": {
+      "name": "Get items",
+      "description": "Returns pending items, optionally for a shop or zone.",
+      "fields": {
+        "shop": {
+          "name": "Shop",
+          "description": "Shop name."
+        },
+        "zone": {
+          "name": "Zone",
+          "description": "Zone name or entity_id."
+        }
+      }
+    }
+  }
+}

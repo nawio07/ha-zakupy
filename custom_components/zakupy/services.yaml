@@ -1,0 +1,25 @@
+add_item:
+  fields:
+    text:
+      required: true
+      example: "6x mleko"
+      selector:
+        text:
+    shop:
+      required: false
+      example: "Lidl"
+      selector:
+        text:
+
+get_items:
+  fields:
+    shop:
+      required: false
+      example: "Lidl"
+      selector:
+        text:
+    zone:
+      required: false
+      example: "{{ trigger.to_state.state }}"
+      selector:
+        text:

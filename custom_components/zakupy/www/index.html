@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16a34a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Zakupy">
+<title>Zakupy</title>
+<link rel="manifest" href="/zakupy/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/zakupy/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/zakupy/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/zakupy/styles.css?v=__VERSION__">
+</head>
+<body>
+<div id="app" hidden>
+  <header class="top">
+    <h1>Zakupy <span id="count" class="count"></span></h1>
+    <span id="status" class="status" title="Połączenie"></span>
+    <button id="btnSettings" class="icon-btn" aria-label="Ustawienia">⚙️</button>
+  </header>
+
+  <nav id="shops" class="chips shops" aria-label="Sklepy"></nav>
+
+  <div class="addbar">
+    <form id="addForm" autocomplete="off">
+      <input id="add" type="text" enterkeyhint="done" autocapitalize="sentences"
+             placeholder="Dodaj produkt, np. 6x mleko" aria-label="Dodaj produkt">
+      <button id="addBtn" type="submit" class="add-btn" aria-label="Dodaj">＋</button>
+    </form>
+    <ul id="sugg" class="sugg" hidden></ul>
+  </div>
+
+  <div id="quick" class="chips quick" aria-label="Często kupowane"></div>
+  <div id="banner" class="banner" hidden></div>
+  <main id="list" class="list"></main>
+</div>
+
+<section id="login" class="login" hidden>
+  <div class="login-card">
+    <div class="logo">🛒</div>
+    <h1>Zakupy</h1>
+    <p>Wspólna lista zakupów zapisywana w Home Assistant.</p>
+    <button id="btnLogin" class="primary">Zaloguj przez Home Assistant</button>
+    <p id="loginErr" class="err" hidden></p>
+  </div>
+</section>
+
+<dialog id="editDlg" class="sheet">
+  <form method="dialog" id="editForm">
+    <h2>Edytuj</h2>
+    <label>Produkt<input id="editText" type="text" autocapitalize="sentences"></label>
+    <label>Kategoria<select id="editCat"></select></label>
+    <label>Sklep<select id="editShop"></select></label>
+    <p class="meta" id="editMeta"></p>
+    <div class="row">
+      <button type="button" id="editDelete" class="danger">Usuń</button>
+      <span class="grow"></span>
+      <button value="cancel" formnovalidate>Anuluj</button>
+      <button value="save" class="primary">Zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settingsDlg" class="sheet tall">
+  <div class="sheet-head">
+    <h2>Ustawienia</h2>
+    <button id="settingsClose" class="icon-btn" aria-label="Zamknij">✕</button>
+  </div>
+  <div class="tabs">
+    <button data-tab="shops" class="on">Sklepy</button>
+    <button data-tab="cats">Kategorie</button>
+    <button data-tab="catalog">Baza produktów</button>
+    <button data-tab="account">Konto</button>
+  </div>
+  <div class="tab-body" id="tabBody"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/zakupy/app.js?v=__VERSION__" defer></script>
+</body>
+</html>
